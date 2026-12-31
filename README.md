@@ -3,7 +3,7 @@
 Paired evaluation of fine-tuned `SmolVLA` (450M) on `LIBERO-Object` across neutral adverb suffix perturbations ($k \in \{0, 1, 2, 4\}$).
 
 - **Rollouts:** 3,600 paired episodes (9 checkpoints: 3 seeds $\times$ 3 data scales, 10 tasks, 10 initial states)
-- **Dataset:** Hosted on Hugging Face (add link here after Step 2)
+- - **Dataset:** [Hugging Face Dataset](https://huggingface.co/datasets/antrikshhh/smolvla-libero-object-prompt-sensitivity)
 
 ## Main Results (Success Rate %)
 
