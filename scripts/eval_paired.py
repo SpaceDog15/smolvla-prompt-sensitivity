@@ -1,15 +1,3 @@
-#!/usr/bin/env python3
-"""
-Paired evaluation of SmolVLA on LIBERO-Object across k-word neutral adverb suffixes.
-Reuses LeRobot's exact env, env_preprocessor, env_postprocessor, preprocessor,
-and postprocessor pipeline so k=0 matches eval_baseline.sh.
-
-- Uses the 20-adverb cycle from Section 4.2 (arXiv:2611.38676) with deterministic
-  rotation across (task_id, init_state_id).
-- Resets each (task_id, init_state_id) to the identical physics state for every k.
-- Logs all outcomes (pass & fail) to CSV for paired metrics and resumability.
-- Saves .mp4 videos ONLY for failed episodes (success == 0).
-"""
 import argparse
 import csv
 import time
@@ -36,7 +24,6 @@ from lerobot.processor import (
 from lerobot.sim.integrations.libero import canonical_observation
 from lerobot.utils.constants import ACTION
 
-# Fixed 20-adverb cycle from Section 4.2 (arXiv:2611.38676)
 ADVERB_CYCLE = [
     "perhaps", "otherwise", "certainly", "usually", "rather",
     "somewhat", "eventually", "briefly", "apparently", "indeed",
@@ -59,7 +46,6 @@ FIELDNAMES = [
     "run_name", "seed", "data_size", "task_id", "init_state_id",
     "k", "suffix", "prompt", "success", "steps", "elapsed_s", "video_path",
 ]
-
 
 def parse_args():
     p = argparse.ArgumentParser()
@@ -86,7 +72,6 @@ def load_completed(csv_path: Path) -> set[tuple[str, int, int, int]]:
                 done.add((row["run_name"], int(row["task_id"]), int(row["init_state_id"]), int(row["k"])))
     return done
 
-
 def build_prompt(
     base_instruction: str,
     k: int,
@@ -101,7 +86,6 @@ def build_prompt(
     words = [ADVERB_CYCLE[(start + j) % n] for j in range(k)]
     suffix = " ".join(words)
     return suffix, f"{base_instruction} {suffix}"
-
 
 def _extract_frame(raw_obs: dict) -> np.ndarray | None:
     """Pull an HWC uint8 agentview frame for fail-only video saving."""
