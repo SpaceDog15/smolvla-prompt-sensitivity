@@ -1,0 +1,10 @@
+*.mp4
+__pycache__/
+*.pyc
+.DS_Store
+
+.venv/
+venv/
+old/
+*.mp4
+__pycache__/
